@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saffron Grill | Charcoal Kitchen</title>
+<meta name="claude:search" content="A sample restaurant website for a fictional charcoal grill. Visitors browse a filterable menu and try a demo table reservation form. Deep green and saffron yellow design.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6ef;--ink:#14281f;--card:#fff;--green:#123d2c;--saffron:#f4a81c;--chili:#b42a1f;--line:#c9d3c5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1d16;--ink:#ecf2e8;--card:#15291f;--chili:#ff8a7a;--line:#2d4839;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1d16;--ink:#ecf2e8;--card:#15291f;--chili:#ff8a7a;--line:#2d4839;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Karla,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--green);z-index:10}
+h1,h2,h3,.logo{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--green);z-index:9}
+nav,section,footer div{max-width:1040px;margin:auto;padding:16px 22px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{color:var(--saffron);font-size:1.4rem}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav a{color:#fff;text-decoration:none}
+#burger{display:none;background:none;border:1px solid #fff;color:#fff;padding:6px 12px;font:inherit}
+.hero{background:var(--green);color:#fff}
+.hero section{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-block:70px}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:18px}
+.btn{display:inline-block;background:var(--saffron);color:#14281f;border:0;border-radius:40px;padding:13px 28px;font:700 1rem Karla,sans-serif;text-decoration:none;cursor:pointer;margin-top:22px}
+.plate{aspect-ratio:1;width:100%;max-width:360px;margin:auto;border-radius:50%;background:radial-gradient(circle,#f8d57a 0 24%,transparent 25%),repeating-conic-gradient(#b42a1f 0 18deg,#d9601c 18deg 36deg);border:26px solid #f3f6ef;outline:3px solid var(--saffron);outline-offset:12px}
+section{padding-block:64px}
+h2{font-size:2.2rem;margin-bottom:20px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 18px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--saffron);color:#14281f;border-color:var(--saffron)}
+#menuList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 40px}
+.dish{padding:16px 0;border-bottom:1px dashed var(--line)}
+.dish h3{display:flex;justify-content:space-between;gap:12px;font-size:1.2rem}
+.dish span{color:var(--chili)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;background:var(--card);padding:24px;border-radius:18px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+form .btn{margin:0;align-self:end}
+#msg{grid-column:1/-1;font-weight:700}
+.booking{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:center}
+.booking svg{width:100%;max-width:400px;margin:auto}
+@media(max-width:720px){.booking{grid-template-columns:1fr}}
+footer{background:var(--green);color:#fff}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-block:40px}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media(max-width:720px){#burger{display:block}nav ul{display:none;width:100%;flex-direction:column;gap:10px;padding-top:14px}nav ul.open{display:flex}.hero section{grid-template-columns:1fr}.plate{max-width:260px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="logo">Saffron Grill</div>
+<button id="burger" aria-expanded="false">Menu</button>
+<ul id="links"><li><a href="#menu">Our food</a></li><li><a href="#about">About</a></li><li><a href="#book">Book a table</a></li></ul>
+</nav></header>
+
+<div class="hero"><section>
+<div><h1>Cooked over real charcoal</h1><p>Slow-marinated kebabs, fresh tandoori naan and family-sized karahi, made to order every evening.</p><a class="btn" href="#book">Book a table</a></div>
+<div class="plate" aria-hidden="true"></div>
+</section></div>
+
+<section id="menu">
+<h2>Our food</h2>
+<div class="tabs" id="tabs"></div>
+<div id="menuList"></div>
+</section>
+
+<section id="about">
+<h2>A family kitchen</h2>
+<p style="max-width:65ch">We grind our spices in-house, bake bread as you order it and keep the coals burning from lunch until late. Come hungry and bring the whole family.</p>
+</section>
+
+<section id="book">
+<h2>Book a table</h2>
+<div class="booking">
+<svg viewBox="0 0 400 400" role="img" aria-label="A dinner table set for two, seen from above">
+<rect width="400" height="400" rx="24" fill="#123d2c"/>
+<circle cx="200" cy="200" r="170" fill="#a8652f"/><circle cx="200" cy="200" r="155" fill="#bd7a3d"/>
+<g fill="#f3f6ef"><circle cx="200" cy="95" r="48"/><circle cx="200" cy="305" r="48"/></g>
+<g fill="none" stroke="#c9d3c5" stroke-width="3"><circle cx="200" cy="95" r="33"/><circle cx="200" cy="305" r="33"/></g>
+<g stroke="#e8ece6" stroke-width="6" stroke-linecap="round"><path d="M135 70v55M265 70v55M135 280v55M265 280v55"/></g>
+<circle cx="200" cy="200" r="46" fill="#2b2b2b"/><circle cx="200" cy="200" r="37" fill="#d9601c"/>
+<g fill="#f8d57a"><circle cx="188" cy="190" r="9"/><circle cx="214" cy="205" r="11"/><circle cx="192" cy="218" r="7"/></g>
+<g fill="#2f7d4f"><circle cx="210" cy="184" r="5"/><circle cx="180" cy="206" r="4"/></g>
+<ellipse cx="93" cy="200" rx="42" ry="56" fill="#f1c77b"/><g fill="#a8652f"><circle cx="82" cy="180" r="6"/><circle cx="105" cy="205" r="8"/><circle cx="85" cy="225" r="5"/></g>
+<circle cx="308" cy="200" r="30" fill="#f3f6ef"/><circle cx="308" cy="200" r="22" fill="#f4a81c"/>
+</svg>
+<form id="form">
+<label>Your name<input name="name" required></label>
+<label>Phone<input name="phone" type="tel" pattern="[0-9+ \-]{7,}" required></label>
+<label>Date<input name="date" type="date" required></label>
+<label>Guests<select name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></label>
+<button class="btn">Request booking</button>
+<p id="msg" role="status"></p>
+</form>
+</div>
+</section>
+
+<footer><div>
+<p><strong>Saffron Grill</strong><br>12 Sample Street, Your City</p>
+<p>Open daily<br>12 pm to 11 pm</p>
+<p>Demo website<br>hello@example.com</p>
+</div></footer>
+
+<script>
+const dishes=[
+["Grill","Chicken tikka",8,"Yogurt and chili marinade, charred on skewers"],
+["Grill","Seekh kebab",9,"Minced beef with coriander and green chili"],
+["Grill","Lamb chops",16,"Black pepper, garlic and lemon"],
+["Mains","Chicken karahi",14,"Tomato, ginger and fresh spices in an iron wok"],
+["Mains","Beef biryani",12,"Layered saffron rice with raita"],
+["Mains","Daal makhani",9,"Black lentils simmered overnight"],
+["Sweets","Gulab jamun",5,"Warm, in cardamom syrup"],
+["Sweets","Kheer",5,"Rice pudding with pistachio"]];
+const tabs=document.getElementById("tabs"),list=document.getElementById("menuList");
+function show(cat){
+  list.innerHTML=dishes.filter(d=>cat==="All"||d[0]===cat).map(d=>`<div class="dish"><h3>${d[1]}<span>$${d[2]}</span></h3><p>${d[3]}</p></div>`).join("");
+  [...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===cat));
+}
+["All","Grill","Mains","Sweets"].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=()=>show(c);tabs.appendChild(b)});
+show("All");
+const burger=document.getElementById("burger"),links=document.getElementById("links");
+burger.onclick=()=>burger.setAttribute("aria-expanded",links.classList.toggle("open"));
+links.onclick=()=>{links.classList.remove("open");burger.setAttribute("aria-expanded",false)};
+const form=document.getElementById("form");
+form.date.min=new Date().toLocaleDateString("en-CA");
+form.onsubmit=e=>{
+  e.preventDefault();
+  document.getElementById("msg").textContent=`Thank you, ${form.elements.name.value}. This is a demo, so no booking was sent.`;
+  form.reset();
+};
+</script>
+</body>
+</html>
